@@ -1,57 +1,145 @@
-# MoodFlix AI
+# 🎬 MoodFlix AI
 
-An emotion-based movie recommendation system built with Python. MoodFlix AI detects a user's current mood and recommends movies that match (or complement) that emotion.
+**An AI-powered, emotion-based movie recommendation system built with Python and Streamlit.**
 
-## Project Objectives
+MoodFlix AI detects emotions from facial expressions, webcam captures, and text input, then recommends movies based on the detected mood.
 
-- Learn and apply core AI/ML concepts step by step in a real project.
-- Build a modular **emotion detection** component that classifies user mood.
-- Build a **recommendation engine** that maps emotions to suitable movies.
-- Create a clean, interactive Python application (`app.py`) to tie everything together.
-- Develop, test, and understand each component independently before connecting them.
+## ✨ Features
 
-## Planned Architecture
+- **Facial Emotion Detection:** Detects seven facial expressions using DeepFace.
+- **Webcam Emotion Detection:** Captures facial expressions directly through the webcam.
+- **Text Emotion Detection:** Analyzes written text using NRCLex and VADER sentiment analysis.
+- **Personalized Movie Recommendations:** Uses TF-IDF vectorization and cosine similarity to recommend relevant movies.
+- **Movie Posters:** Displays movie posters alongside recommendations.
+- **Interactive Interface:** Dark cinematic user interface built with Streamlit.
+- **Privacy-conscious Processing:** Photos are processed in memory and are not intentionally saved permanently by the application.
 
-The project separates concerns into distinct modules so each part is easy to learn, build, and test on its own:
+## 🧠 Technologies Used
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| User Interface | Streamlit |
+| Facial Emotion Detection | DeepFace, OpenCV, ONNX Runtime |
+| Text Emotion Detection | NRCLex, VADER |
+| Recommendation Engine | Pandas, Scikit-learn |
+| Data Processing | NumPy |
+| Image Processing | Pillow |
+| Movie Data | TMDB API |
+
+## 🏗️ Project Architecture
 
 ```mermaid
-flowchart LR
-    User["User Input (Text / Image / Webcam)"] --> App["app.py (User Interface)"]
-    App --> Detector["emotion_detection/detector.py"]
-    Detector --> Mood["Detected Emotion"]
-    Mood --> Recommender["recommendation/recommender.py"]
-    Data["data/ (Movie Dataset)"] --> Recommender
-    Recommender --> Results["Recommended Movies + Posters"]
-    Posters["assets/movie_posters/"] --> Results
-    Results --> App
+flowchart TD
+    A[User Input] --> B[Streamlit Application]
+    B --> C[Facial Emotion Detection]
+    B --> D[Text Emotion Detection]
+    C --> E[Detected Mood]
+    D --> E
+    E --> F[Movie Recommendation Engine]
+    G[Movie Dataset] --> F
+    F --> H[Recommended Movies]
+    I[Movie Posters] --> H
+    H --> B
 ```
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 MoodFlix-AI/
-├── app.py                        # Main entry point & user interface (to be implemented)
+├── app.py
 ├── emotion_detection/
-│   └── detector.py               # Emotion detection logic (to be implemented)
+│   └── detector.py
 ├── recommendation/
-│   └── recommender.py            # Movie recommendation logic (to be implemented)
-├── data/                         # Datasets (CSV/JSON) — added later
+│   └── recommender.py
+├── data/
+│   └── movies.csv
 ├── assets/
-│   └── movie_posters/            # Local movie poster images — added later
-├── requirements.txt              # Planned Python package dependencies
-├── .gitignore                    # Files/folders ignored by Git
-└── README.md                     # Project overview and architecture
+│   └── movie_posters/
+├── .streamlit/
+│   └── config.toml
+├── fetch_posters.py
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
-## Planned Development Steps
+## ⚙️ Installation and Setup
 
-1. **Project Setup** *(Current step)* — Clean folder structure, empty modules, and documentation.
-2. **Environment Setup** — Create a virtual environment and install only the packages needed for the first component.
-3. **Movie Dataset** — Select and inspect a movie dataset inside `data/`.
-4. **Recommendation Engine** — Implement and test `recommendation/recommender.py` independently.
-5. **Emotion Detection** — Choose input type (text, image/webcam, or both), then implement and test `emotion_detection/detector.py`.
-6. **Application Interface** — Connect both modules inside `app.py` and display recommendations with posters.
+### 1. Clone the repository
 
-## Status
+```bash
+git clone https://github.com/sumaiyashaikh3010-maker/MoodFlix-AI.git
+cd MoodFlix-AI
+```
 
-Initial scaffold complete. No packages, datasets, or pretrained models have been installed or downloaded yet.
+### 2. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+### 3. Activate the environment
+
+**Windows:**
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### 4. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Run the application
+
+```bash
+python -m streamlit run app.py
+```
+
+The application will open in your browser.
+
+## 🎭 Supported Emotions
+
+- Happy
+- Sad
+- Angry
+- Fear
+- Surprise
+- Disgust
+- Neutral
+
+## 🎞️ Movie Recommendation System
+
+The recommendation engine uses TF-IDF vectorization and cosine similarity to compare movie descriptions and mood-related information.
+
+It generates a personalized list of five movie recommendations based on the detected emotion.
+
+## 🔒 Privacy Notice
+
+- Facial images are processed by the application server in memory.
+- The application does not intentionally save uploaded or captured photos permanently.
+- On public hosting, images are transmitted to the hosting server for processing.
+- No external AI inference service is intentionally used for facial emotion detection.
+
+## 🎯 Project Purpose
+
+MoodFlix AI was developed as a practical learning project to explore:
+
+- Artificial Intelligence and Machine Learning concepts.
+- Facial expression and text-based emotion detection.
+- Natural Language Processing.
+- Content-based recommendation systems.
+- Python application development.
+
+## 👩‍💻 Author
+
+**Sumaiya Shaikh**
+
+GitHub: [@sumaiyashaikh3010-maker](https://github.com/sumaiyashaikh3010-maker)
+
+---
+
+*Built with Python, AI, and a love for movies. 🍿*
