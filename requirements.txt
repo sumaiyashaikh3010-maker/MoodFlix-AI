@@ -1,0 +1,23 @@
+# MoodFlix AI — Python Dependencies
+# -----------------------------------
+# Approved stack for Python 3.13.9 on Windows.
+# Packages are grouped by purpose and ready to install inside .venv.
+
+# Data Processing & Recommendation Engine
+numpy
+pandas
+scikit-learn
+
+# Text-Based Emotion Detection (Lightweight NLP)
+nrclex
+vaderSentiment
+
+# Facial Emotion Detection (Image & Webcam Processing)
+onnxruntime
+opencv-python-headless
+deepface
+
+# Web Interface & Poster Display
+streamlit
+pillow
+requests
